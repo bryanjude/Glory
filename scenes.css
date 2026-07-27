@@ -1,0 +1,442 @@
+/* ================= Scene 1 — Hero ================= */
+#scene-hero {
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-lines {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-md);
+}
+
+.hero-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 6.5vw, 1.9rem);
+  font-weight: 500;
+}
+
+.hero-cta {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--space-xl);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.scroll-hint::after {
+  content: "";
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(var(--accent), transparent);
+}
+
+/* ================= Scene 2 — Journey ================= */
+#scene-journey {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.journey-text {
+  max-width: 480px;
+  font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+  color: var(--text-secondary);
+}
+
+/* ================= Scene 3 — Timeline ================= */
+#scene-timeline {
+  padding-top: var(--space-2xl);
+}
+
+.timeline-heading {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(var(--card-border), var(--accent-soft), var(--card-border));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: var(--space-lg);
+  opacity: 0.35;
+  transform: translateY(12px);
+  transition: opacity var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-out-soft);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-node {
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--text-tertiary);
+  transition: background var(--dur-med), border-color var(--dur-med), box-shadow var(--dur-med);
+}
+
+.timeline-item.is-active .timeline-node {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.timeline-card {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.timeline-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.timeline-date {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+.timeline-text {
+  font-size: 0.9rem;
+}
+
+/* ================= Scene 4 — Gallery ================= */
+#scene-gallery {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: var(--space-md);
+  padding: 0 var(--space-md);
+}
+
+.gallery-track {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-card {
+  flex: 0 0 78vw;
+  max-width: 320px;
+  scroll-snap-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-image-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.gallery-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 0.6s var(--ease-out-soft);
+}
+
+.gallery-card.in-view .gallery-image-wrap img {
+  transform: scale(1);
+}
+
+.gallery-meta {
+  padding: var(--space-sm);
+}
+
+.gallery-date {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gallery-caption {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 4px 0 6px;
+}
+
+.gallery-memory {
+  font-size: 0.85rem;
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-out-soft);
+}
+
+#lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: var(--radius-md);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: calc(var(--space-md) + var(--safe-top));
+  right: var(--space-md);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+/* ================= Scene 5 — Letter ================= */
+#scene-letter {
+  background: radial-gradient(ellipse at 50% 20%, rgba(212, 175, 55, 0.05), transparent 60%);
+}
+
+.letter-heading {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.letter-body {
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.letter-para {
+  margin-bottom: var(--space-md);
+  opacity: 0;
+}
+
+.letter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ================= Scene 6 — Reflection ================= */
+.reflection-heading {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.reflection-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.reflection-card {
+  padding: var(--space-sm) var(--space-md);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-out-soft);
+}
+
+.reflection-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reflection-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.reflection-text {
+  font-size: 0.88rem;
+}
+
+/* ================= Scene 7 — Particle heart ================= */
+#scene-particles {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.particles-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  max-height: 420px;
+}
+
+#particles-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.particles-caption {
+  margin-top: var(--space-md);
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+/* ================= Scene 8 — Constellation ================= */
+#scene-constellation {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#constellation-canvas {
+  width: 100%;
+  height: 50vh;
+  max-height: 360px;
+  display: block;
+}
+
+/* ================= Scene 9 — Interactive sky note ================= */
+#scene-sky {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sky-text {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+}
+
+/* ================= Scene 11 — Final ================= */
+#scene-final {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.final-message {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  margin-bottom: var(--space-lg);
+}
+
+.final-prompt {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out-soft);
+}
+
+.final-prompt.is-visible {
+  opacity: 1;
+}
+
+.final-followup {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  margin-top: var(--space-md);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.final-followup.is-visible {
+  display: flex;
+}
+
+.final-followup p {
+  font-size: 0.95rem;
+}
+
+.firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px 2px var(--accent-glow);
+  pointer-events: none;
+}
+
+/* ================= Responsive tweak for larger phones / small tablets ================= */
+@media (min-width: 431px) {
+  .container {
+    max-width: 600px;
+  }
+}

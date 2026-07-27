@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>A Letter, Six Months Later</title>
+<meta name="description" content="A quiet, honest note after some time apart." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap"
+  rel="stylesheet"
+/>
+
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/scenes.css" />
+</head>
+<body>
+
+<!-- ============ Loader ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">A &amp; J</div>
+  <div class="loader-caption">Loading memories…</div>
+  <div class="loader-track"><div class="loader-fill" id="loader-fill"></div></div>
+</div>
+
+<!-- ============ Ambient cursor / ripple layer ============ -->
+<div id="cursor-glow"></div>
+
+<main id="story">
+
+  <!-- ============ Scene 1: Hero ============ -->
+  <section class="section" id="scene-hero" data-scene="hero">
+    <canvas class="sky-canvas" id="sky-canvas"></canvas>
+    <div class="hero-lines" id="hero-lines"></div>
+    <div class="hero-cta">
+      <button class="btn" id="begin-btn">Begin</button>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ============ Scene 2: Journey ============ -->
+  <section class="section" id="scene-journey" data-scene="journey">
+    <div class="container">
+      <p class="journey-text quote fade-line">
+        What follows is just the truth, told gently — a few memories, a letter, and an open door.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ Scene 3: Timeline ============ -->
+  <section class="section" id="scene-timeline" data-scene="timeline">
+    <div class="container">
+      <div class="timeline-heading">
+        <span class="eyebrow">The story so far</span>
+        <h2>A short timeline</h2>
+      </div>
+      <div class="timeline" id="timeline-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ Scene 4: Gallery ============ -->
+  <section class="section" id="scene-gallery" data-scene="gallery">
+    <div class="gallery-heading">
+      <span class="eyebrow">Some moments</span>
+      <h2>Memory gallery</h2>
+    </div>
+    <div class="gallery-track" id="gallery-track"></div>
+  </section>
+
+  <!-- ============ Scene 5: Letter ============ -->
+  <section class="section" id="scene-letter" data-scene="letter">
+    <div class="container">
+      <div class="letter-heading">
+        <span class="eyebrow">In my own words</span>
+        <h2>A letter</h2>
+      </div>
+      <div class="letter-body" id="letter-body"></div>
+    </div>
+  </section>
+
+  <!-- ============ Scene 6: Reflection ============ -->
+  <section class="section" id="scene-reflection" data-scene="reflection">
+    <div class="container">
+      <div class="reflection-heading">
+        <span class="eyebrow">What these months taught me</span>
+        <h2>A few things I've learned</h2>
+      </div>
+      <div class="reflection-grid" id="reflection-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ Scene 7: Particle heart ============ -->
+  <section class="section" id="scene-particles" data-scene="particles">
+    <div class="particles-canvas-wrap">
+      <canvas id="particles-canvas"></canvas>
+    </div>
+    <p class="particles-caption">Some things take shape slowly.</p>
+  </section>
+
+  <!-- ============ Scene 8: Constellation ============ -->
+  <section class="section" id="scene-constellation" data-scene="constellation">
+    <canvas id="constellation-canvas"></canvas>
+  </section>
+
+  <!-- ============ Scene 9: Interactive sky ============ -->
+  <section class="section" id="scene-sky" data-scene="sky">
+    <canvas class="sky-canvas" id="sky-canvas-2"></canvas>
+    <p class="sky-text quote">Even the sky moves gently, if you let it.</p>
+  </section>
+
+  <!-- ============ Scene 11: Final ============ -->
+  <section class="section" id="scene-final" data-scene="final">
+    <div class="container final-inner">
+      <p class="final-message quote" id="final-message"></p>
+      <button class="btn final-prompt" id="final-prompt-btn"></button>
+      <div class="final-followup" id="final-followup">
+        <p id="final-thanks-1"></p>
+        <p id="final-thanks-2"></p>
+        <a class="btn" id="whatsapp-link" href="#" target="_blank" rel="noopener">Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Lightbox ============ -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- ============ Floating navigation ============ -->
+<nav id="story-nav" aria-label="Story progress"></nav>
+
+<!-- ============ Music player ============ -->
+<div id="music-player" class="glass">
+  <button class="music-toggle" id="music-toggle" aria-label="Play music">
+    <svg id="music-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <div class="music-meta">
+    <span class="music-title" id="music-title">Our Song</span>
+    <span class="music-time" id="music-time">0:00 / 0:00</span>
+  </div>
+  <input type="range" class="music-volume" id="music-volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+</div>
+<audio id="bg-audio" preload="none" loop></audio>
+
+<!-- ============ Scripts ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/constellation.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

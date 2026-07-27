@@ -1,0 +1,50 @@
+:root {
+  /* Color */
+  --bg: #050505;
+  --bg-elevated: #0a0a0a;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-tertiary: #6e6e6e;
+  --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.35);
+  --accent-glow: rgba(212, 175, 55, 0.18);
+
+  /* Type */
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-quote: "Cormorant Garamond", "Georgia", serif;
+
+  /* Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1.25rem;
+  --space-md: 2rem;
+  --space-lg: 3.5rem;
+  --space-xl: 6rem;
+  --space-2xl: 9rem;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-slow: 1.4s;
+  --dur-med: 0.8s;
+  --dur-fast: 0.4s;
+
+  /* Layout */
+  --content-width: 92vw;
+  --max-width: 560px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --nav-height: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  /* Intentionally unused — experience is always dark, regardless of
+     system theme, to preserve the cinematic mood. */
+}
